@@ -1,0 +1,90 @@
+Backend: Vivado
+ClockPeriod: 5
+ClockUncertainty: 12.5%
+HLSConfig:
+  LayerName:
+    conv2d:
+      Precision: ap_fixed<32,16>
+      ReuseFactor: 4
+      Trace: false
+    conv2d_1:
+      Precision: ap_fixed<32,16>
+      ReuseFactor: 8
+      Trace: false
+    conv2d_1_relu:
+      Precision:
+        result: auto
+      Trace: false
+    conv2d_2:
+      Precision: ap_fixed<32,16>
+      ReuseFactor: 16
+      Trace: false
+    conv2d_2_relu:
+      Precision:
+        result: auto
+      Trace: false
+    conv2d_relu:
+      Precision:
+        result: auto
+      Trace: false
+    dense:
+      Precision: ap_fixed<32,16>
+      ReuseFactor: 8
+      Trace: false
+    dense_relu:
+      Precision:
+        result: auto
+      Trace: false
+    dropout:
+      Precision: ap_fixed<32,16>
+      ReuseFactor: 1
+      Trace: false
+    global_average_pooling2d:
+      Precision: ap_fixed<32,16>
+      ReuseFactor: 1
+      Trace: false
+    input_layer:
+      Precision:
+        result: auto
+      Trace: false
+    max_pooling2d:
+      Precision:
+        result: auto
+      Trace: false
+    max_pooling2d_1:
+      Precision:
+        result: auto
+      Trace: false
+    output_logits:
+      Precision: ap_fixed<32,16>
+      ReuseFactor: 8
+      Trace: false
+  Model:
+    BitExact: null
+    BramFactor: 1000000000
+    Precision: ap_fixed<32,16>
+    ReuseFactor: 1
+    Strategy: Resource
+    TraceOutput: false
+IOType: io_parallel
+InputData: null
+InputShapes:
+  input_layer:
+  - 16
+  - 16
+  - 1
+KerasModel: !keras_model 'hls_audio_model_final/keras_model.keras'
+OutputDir: hls_audio_model_final
+OutputPredictions: null
+OutputShapes:
+  layer14_out:
+  - 8
+Part: xc7z020clg400-1
+ProjectName: myproject
+Stamp: 875f4515
+Version: 1.0.0
+WriterConfig:
+  Namespace: null
+  TBOutputStream: both
+  WriteTar: false
+  WriteWeightsTxt: true
