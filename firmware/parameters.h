@@ -35,7 +35,7 @@
 struct config2_mult : nnet::dense_config {
     static const unsigned n_in = 9;
     static const unsigned n_out = 16;
-    static const unsigned reuse_factor = 3;
+    static const unsigned reuse_factor = 144;
     static const unsigned strategy = nnet::resource;
     static const unsigned n_zeros = 0;
     static const unsigned multiplier_limit = DIV_ROUNDUP(n_in * n_out, reuse_factor) - n_zeros / reuse_factor;
@@ -64,11 +64,11 @@ struct config2 : nnet::conv2d_config {
     static const unsigned stride_width = 1;
     static const unsigned out_height = 16;
     static const unsigned out_width = 16;
-    static const unsigned reuse_factor = 3;
+    static const unsigned reuse_factor = 144;
     static const unsigned n_zeros = 0;
     static const unsigned multiplier_limit =
         DIV_ROUNDUP(kernel_size * n_chan * n_filt, reuse_factor) - n_zeros / reuse_factor;
-    static const bool store_weights_in_bram = false;
+    static const bool store_weights_in_bram = true;
     static const unsigned strategy = nnet::resource;
     static const nnet::conv_implementation implementation = nnet::conv_implementation::linebuffer;
     static const unsigned min_height = 16;
@@ -129,7 +129,7 @@ struct config4 : nnet::pooling2d_config {
 struct config5_mult : nnet::dense_config {
     static const unsigned n_in = 144;
     static const unsigned n_out = 32;
-    static const unsigned reuse_factor = 8;
+    static const unsigned reuse_factor = 288;
     static const unsigned strategy = nnet::resource;
     static const unsigned n_zeros = 0;
     static const unsigned multiplier_limit = DIV_ROUNDUP(n_in * n_out, reuse_factor) - n_zeros / reuse_factor;
@@ -158,11 +158,11 @@ struct config5 : nnet::conv2d_config {
     static const unsigned stride_width = 1;
     static const unsigned out_height = 8;
     static const unsigned out_width = 8;
-    static const unsigned reuse_factor = 8;
+    static const unsigned reuse_factor = 288;
     static const unsigned n_zeros = 0;
     static const unsigned multiplier_limit =
         DIV_ROUNDUP(kernel_size * n_chan * n_filt, reuse_factor) - n_zeros / reuse_factor;
-    static const bool store_weights_in_bram = false;
+    static const bool store_weights_in_bram = true;
     static const unsigned strategy = nnet::resource;
     static const nnet::conv_implementation implementation = nnet::conv_implementation::linebuffer;
     static const unsigned min_height = 8;
@@ -223,7 +223,7 @@ struct config7 : nnet::pooling2d_config {
 struct config8_mult : nnet::dense_config {
     static const unsigned n_in = 128;
     static const unsigned n_out = 64;
-    static const unsigned reuse_factor = 16;
+    static const unsigned reuse_factor = 256;
     static const unsigned strategy = nnet::resource;
     static const unsigned n_zeros = 0;
     static const unsigned multiplier_limit = DIV_ROUNDUP(n_in * n_out, reuse_factor) - n_zeros / reuse_factor;
@@ -252,11 +252,11 @@ struct config8 : nnet::conv2d_config {
     static const unsigned stride_width = 1;
     static const unsigned out_height = 4;
     static const unsigned out_width = 4;
-    static const unsigned reuse_factor = 16;
+    static const unsigned reuse_factor = 256;
     static const unsigned n_zeros = 0;
     static const unsigned multiplier_limit =
         DIV_ROUNDUP(kernel_size * n_chan * n_filt, reuse_factor) - n_zeros / reuse_factor;
-    static const bool store_weights_in_bram = false;
+    static const bool store_weights_in_bram = true;
     static const unsigned strategy = nnet::resource;
     static const nnet::conv_implementation implementation = nnet::conv_implementation::linebuffer;
     static const unsigned min_height = 4;
@@ -302,11 +302,11 @@ struct config11 : nnet::dense_config {
     static const unsigned n_out = 32;
     static const unsigned io_type = nnet::io_parallel;
     static const unsigned strategy = nnet::resource;
-    static const unsigned reuse_factor = 8;
+    static const unsigned reuse_factor = 64;
     static const unsigned n_zeros = 0;
     static const unsigned n_nonzeros = 2048;
     static const unsigned multiplier_limit = DIV_ROUNDUP(n_in * n_out, reuse_factor) - n_zeros / reuse_factor;
-    static const bool store_weights_in_bram = false;
+    static const bool store_weights_in_bram = true;
     typedef dense_accum_t accum_t;
     typedef dense_bias_t bias_t;
     typedef dense_weight_t weight_t;
@@ -332,7 +332,7 @@ struct config14 : nnet::dense_config {
     static const unsigned n_out = 8;
     static const unsigned io_type = nnet::io_parallel;
     static const unsigned strategy = nnet::resource;
-    static const unsigned reuse_factor = 8;
+    static const unsigned reuse_factor = 32;
     static const unsigned n_zeros = 0;
     static const unsigned n_nonzeros = 256;
     static const unsigned multiplier_limit = DIV_ROUNDUP(n_in * n_out, reuse_factor) - n_zeros / reuse_factor;
